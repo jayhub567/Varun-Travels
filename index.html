@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varun Travels — Premium Corporate Cabs & Tempo Traveller Rentals, Ahmedabad</title>
+<meta name="description" content="Varun Travels — Corporate cabs, airport transfers, outstation trips and luxury Tempo Traveller rentals in Ahmedabad. Safe, comfortable, reliable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#071527;
+    --navy-800:#0B1F3A;
+    --navy-700:#16304F;
+    --navy-600:#1F3E63;
+    --gold:#C9A227;
+    --gold-light:#E8C766;
+    --white:#FFFFFF;
+    --off-white:#F7F6F1;
+    --ink:#1B2430;
+    --slate:#5B6472;
+    --line:#E4E1D8;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--off-white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;color:var(--navy-800);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{list-style:none;}
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;background:var(--gold);
+    display:inline-block;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 30px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.88rem;
+    letter-spacing:0.02em;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-900);border-color:var(--gold);}
+  .btn-gold:hover{background:var(--gold-light);border-color:var(--gold-light);transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.4);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .btn-navy{background:var(--navy-800);color:var(--white);}
+  .btn-navy:hover{background:var(--navy-700);}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:500;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 40px;
+    transition:background .3s ease, padding .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled{
+    background:rgba(7,21,39,0.94);
+    backdrop-filter:blur(6px);
+    padding:14px 40px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.25);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:1.3rem;
+    font-weight:600;
+    color:var(--white);
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--gold);}
+  nav ul{display:flex;gap:34px;}
+  nav a{
+    color:rgba(255,255,255,0.82);
+    font-size:0.86rem;
+    font-weight:500;
+    letter-spacing:0.02em;
+    position:relative;
+    padding:4px 0;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-inner{display:flex;align-items:center;gap:40px;}
+  .nav-cta{display:flex;gap:12px;}
+  .nav-cta .btn{padding:11px 20px;font-size:0.8rem;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:600;}
+  .burger span{width:24px;height:2px;background:var(--white);}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(201,162,39,0.10), transparent 55%),
+      linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--navy-700) 100%);
+    padding:160px 0 100px;
+    overflow:hidden;
+  }
+  .hero-road{
+    position:absolute;inset:0;pointer-events:none;opacity:0.5;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .hero-eyebrow{color:var(--gold-light);margin-bottom:26px;}
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,3.9rem);
+    color:var(--white);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 em{color:var(--gold);font-style:italic;}
+  .hero-sub{
+    color:rgba(255,255,255,0.68);
+    font-size:1.05rem;
+    max-width:520px;
+    margin-bottom:18px;
+  }
+  .tagline-rotator{
+    height:26px;overflow:hidden;margin-bottom:36px;
+  }
+  .tagline-rotator ul{position:relative;}
+  .tagline-rotator li{
+    color:var(--gold-light);
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.15rem;
+    height:26px;
+    display:flex;align-items:center;
+  }
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-panel{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius);
+    padding:34px;
+    backdrop-filter:blur(4px);
+  }
+  .hero-panel-title{color:var(--white);font-size:1.05rem;margin-bottom:6px;}
+  .hero-panel-sub{color:rgba(255,255,255,0.55);font-size:0.85rem;margin-bottom:22px;}
+  .route-mini{display:flex;flex-direction:column;gap:0;}
+  .route-mini li{
+    display:flex;align-items:center;gap:14px;padding:13px 0;
+    border-bottom:1px dashed rgba(255,255,255,0.14);
+    color:rgba(255,255,255,0.85);font-size:0.92rem;
+  }
+  .route-mini li:last-child{border-bottom:none;}
+  .route-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;
+    box-shadow:0 0 0 4px rgba(201,162,39,0.15);
+  }
+
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:rgba(255,255,255,0.45);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:pulseLine 2s ease-in-out infinite;}
+  @keyframes pulseLine{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ===== MARQUEE (taglines) ===== */
+  .marquee-strip{
+    background:var(--navy-900);
+    border-top:1px solid rgba(201,162,39,0.25);
+    border-bottom:1px solid rgba(201,162,39,0.25);
+    overflow:hidden;padding:16px 0;
+  }
+  .marquee-track{
+    display:flex;gap:50px;white-space:nowrap;
+    animation:marquee 32s linear infinite;
+    width:max-content;
+  }
+  .marquee-track span{
+    font-family:'Fraunces',serif;font-style:italic;
+    color:rgba(255,255,255,0.55);font-size:0.98rem;
+    display:flex;align-items:center;gap:50px;
+  }
+  .marquee-track span::after{content:'✦';color:var(--gold);font-style:normal;margin-left:50px;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ===== ROUTE DIVIDER (signature element) ===== */
+  .route-divider{
+    display:flex;align-items:center;gap:18px;
+    padding:46px 0 10px;
+    max-width:1180px;margin:0 auto;padding-left:28px;padding-right:28px;
+  }
+  .route-divider .tag{
+    font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;
+    color:var(--navy-800);
+    background:var(--white);
+    border:1px solid var(--navy-800);
+    padding:7px 14px;border-radius:20px;flex-shrink:0;
+  }
+  .route-divider .dash{
+    flex:1;height:0;border-top:2px dashed #C9A227;opacity:0.55;
+  }
+  .route-divider .pin{
+    width:9px;height:9px;background:var(--gold);border-radius:50%;flex-shrink:0;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .sec-head{max-width:640px;margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-top:14px;}
+  .sec-head p{color:var(--slate);margin-top:14px;font-size:1rem;max-width:560px;}
+  section.pad{padding:90px 0;}
+
+  /* ===== TRUST STRIP ===== */
+  .trust-strip{background:var(--white);border-bottom:1px solid var(--line);}
+  .trust-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:38px 0;
+  }
+  .trust-item{
+    text-align:center;padding:0 18px;border-left:1px solid var(--line);
+    font-size:0.82rem;color:var(--slate);font-weight:600;letter-spacing:0.02em;
+  }
+  .trust-item:first-child{border-left:none;}
+  .trust-item strong{display:block;font-family:'Fraunces',serif;color:var(--navy-800);font-size:1.5rem;font-weight:600;margin-bottom:6px;}
+
+  /* ===== FLEET ===== */
+  .fleet-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:26px;
+  }
+  .fleet-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .3s ease, box-shadow .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .fleet-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px -20px rgba(11,31,58,0.25);}
+  .fleet-img{
+    background:linear-gradient(135deg,var(--navy-800),var(--navy-700));
+    height:150px;display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .fleet-img svg{width:78px;height:78px;}
+  .fleet-body{padding:22px;flex:1;display:flex;flex-direction:column;}
+  .fleet-body h3{font-size:1.08rem;margin-bottom:12px;}
+  .fleet-specs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+  .fleet-specs span{
+    font-size:0.7rem;font-weight:600;letter-spacing:0.02em;color:var(--navy-700);
+    background:var(--off-white);border:1px solid var(--line);padding:5px 10px;border-radius:20px;
+  }
+  .fleet-body .btn{margin-top:auto;width:100%;}
+
+  /* ===== SERVICES ===== */
+  .services-band{background:var(--navy-900);color:var(--white);}
+  .services-band .eyebrow{color:var(--gold-light);}
+  .services-band .sec-head h2{color:var(--white);}
+  .services-band .sec-head p{color:rgba(255,255,255,0.6);}
+  .services-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .service-item{
+    background:var(--navy-900);padding:34px 26px;transition:background .25s ease;
+  }
+  .service-item:hover{background:var(--navy-800);}
+  .service-item .num{font-family:'Fraunces',serif;color:var(--gold);font-size:0.85rem;margin-bottom:16px;display:block;}
+  .service-item h3{color:var(--white);font-size:1.02rem;margin-bottom:8px;}
+  .service-item p{color:rgba(255,255,255,0.55);font-size:0.85rem;}
+
+  /* ===== WHY CHOOSE ===== */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .why-card{padding:30px 0 0;border-top:2px solid var(--navy-800);}
+  .why-card h3{font-size:1.05rem;margin-bottom:10px;}
+  .why-card p{color:var(--slate);font-size:0.9rem;}
+
+  /* ===== BOOKING ===== */
+  .booking{
+    background:var(--white);
+  }
+  .booking-inner{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:0;
+    border:1px solid var(--line);
+  }
+  .booking-side{
+    background:var(--navy-800);color:var(--white);padding:56px 44px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .booking-side h2{color:var(--white);font-size:2rem;margin-bottom:16px;}
+  .booking-side p{color:rgba(255,255,255,0.65);font-size:0.95rem;margin-bottom:30px;}
+  .booking-contact{display:flex;flex-direction:column;gap:14px;font-size:0.92rem;}
+  .booking-contact a{color:var(--gold-light);}
+  .booking-form{padding:56px 44px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;color:var(--navy-700);}
+  .field input,.field select{
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+    font-family:'Inter',sans-serif;font-size:0.92rem;color:var(--ink);background:var(--off-white);
+    outline:none;transition:border-color .2s ease;
+  }
+  .field input:focus,.field select:focus{border-color:var(--gold);background:var(--white);}
+  .booking-form .btn{width:100%;padding:16px;font-size:0.92rem;margin-top:6px;}
+
+  /* ===== GALLERY ===== */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;
+  }
+  .gallery-grid .g1{grid-column:span 2;grid-row:span 2;}
+  .gallery-item{
+    border-radius:var(--radius);position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:16px;
+    color:var(--white);font-size:0.82rem;font-weight:600;letter-spacing:0.02em;
+  }
+  .gallery-item::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,21,39,0.75),transparent 60%);}
+  .gallery-item span{position:relative;z-index:2;}
+  .g1{background:linear-gradient(135deg,#0B1F3A,#1F3E63);}
+  .g2{background:linear-gradient(135deg,#16304F,#0B1F3A);}
+  .g3{background:linear-gradient(135deg,#1F3E63,#0B1F3A);}
+  .g4{background:linear-gradient(135deg,#0B1F3A,#071527);}
+  .g5{background:linear-gradient(135deg,#C9A227,#16304F);}
+  .g6{background:linear-gradient(135deg,#071527,#16304F);}
+
+  /* ===== TESTIMONIALS ===== */
+  .testi-band{background:var(--off-white);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .testi-card{background:var(--white);border:1px solid var(--line);padding:30px;border-radius:var(--radius);}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:16px;font-size:0.95rem;}
+  .testi-card p{font-size:0.92rem;color:var(--ink);margin-bottom:18px;font-style:italic;}
+  .testi-name{font-weight:700;font-size:0.88rem;color:var(--navy-800);}
+  .testi-role{font-size:0.78rem;color:var(--slate);}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:800px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;cursor:pointer;font-weight:600;font-size:0.98rem;color:var(--navy-800);
+  }
+  .faq-q .plus{font-size:1.3rem;color:var(--gold);transition:transform .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding-bottom:22px;color:var(--slate);font-size:0.9rem;max-width:640px;}
+
+  /* ===== CONTACT ===== */
+  .contact-band{background:var(--navy-900);color:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:stretch;}
+  .contact-info h2{color:var(--white);}
+  .contact-info p{color:rgba(255,255,255,0.6);margin-top:14px;margin-bottom:30px;}
+  .contact-rows{display:flex;flex-direction:column;gap:20px;}
+  .contact-row{display:flex;gap:16px;align-items:flex-start;}
+  .contact-row .ic{
+    width:38px;height:38px;border:1px solid rgba(201,162,39,0.4);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);
+  }
+  .contact-row a,.contact-row span{color:rgba(255,255,255,0.85);font-size:0.94rem;}
+  .map-frame{border:1px solid rgba(255,255,255,0.15);min-height:340px;}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(0.3) contrast(1.05);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-900);border-top:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding:60px 0 40px;
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:0.86rem;color:rgba(255,255,255,0.5);max-width:280px;}
+  .footer-col h4{color:var(--white);font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:0.88rem;color:rgba(255,255,255,0.55);transition:color .2s ease;}
+  .footer-col a:hover{color:var(--gold);}
+  .social-row{display:flex;gap:12px;margin-top:18px;}
+  .social-row a{
+    width:34px;height:34px;border:1px solid rgba(255,255,255,0.18);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:0.8rem;
+  }
+  .social-row a:hover{border-color:var(--gold);color:var(--gold);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08);padding:22px 0;
+    display:flex;justify-content:space-between;font-size:0.8rem;color:rgba(255,255,255,0.4);
+  }
+
+  /* ===== FLOATING BUTTONS ===== */
+  .float-btns{position:fixed;bottom:26px;right:26px;display:flex;flex-direction:column;gap:14px;z-index:400;}
+  .fab{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px rgba(0,0,0,0.28);cursor:pointer;color:var(--white);
+    transition:transform .2s ease;
+  }
+  .fab:hover{transform:scale(1.08);}
+  .fab-whatsapp{background:#25D366;}
+  .fab-call{background:var(--gold);color:var(--navy-900);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-panel{max-width:520px;}
+    .fleet-grid{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .booking-inner{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .trust-grid{grid-template-columns:repeat(2,1fr);row-gap:24px;}
+    .trust-item:nth-child(3){border-left:none;}
+  }
+  @media (max-width:720px){
+    header{padding:16px 20px;}
+    nav,.nav-cta{display:none;}
+    .burger{display:flex;}
+    .wrap{padding:0 20px;}
+    .hero{padding-top:120px;}
+    .form-grid{grid-template-columns:1fr;}
+    .fleet-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
+    .gallery-grid .g1{grid-column:span 2;grid-row:span 1;}
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column;gap:8px;}
+    .booking-side,.booking-form{padding:40px 26px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="logo">VARUN <span>TRAVELS</span></div>
+  <div class="nav-inner">
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+919998677923" class="btn btn-outline">Call Now</a>
+      <a href="#booking" class="btn btn-gold">Book Now</a>
+    </div>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" style="display:none;position:fixed;inset:0;background:var(--navy-900);z-index:490;padding:120px 40px 40px;">
+  <ul style="display:flex;flex-direction:column;gap:26px;">
+    <li><a href="#home" class="mm">Home</a></li>
+    <li><a href="#about" class="mm">About</a></li>
+    <li><a href="#fleet" class="mm">Fleet</a></li>
+    <li><a href="#services" class="mm">Services</a></li>
+    <li><a href="#gallery" class="mm">Gallery</a></li>
+    <li><a href="#testimonials" class="mm">Testimonials</a></li>
+    <li><a href="#contact" class="mm">Contact</a></li>
+  </ul>
+  <div style="margin-top:40px;display:flex;gap:14px;">
+    <a href="tel:+919998677923" class="btn btn-outline">Call Now</a>
+    <a href="#booking" class="btn btn-gold mm">Book Now</a>
+  </div>
+</div>
+<style>#mobileMenu a{color:rgba(255,255,255,0.85);font-family:'Fraunces',serif;font-size:1.4rem;}</style>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <svg class="hero-road" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path d="M -50 700 C 250 600, 350 500, 620 460 S 950 300, 1250 120" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="2 14" fill="none" opacity="0.5"/>
+    <circle cx="-50" cy="700" r="5" fill="#E8C766"/>
+    <circle cx="1250" cy="120" r="5" fill="#E8C766"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow hero-eyebrow">Ahmedabad, Gujarat</div>
+      <h1>Premium Bus &amp; Cab Rental<br>Services in <em>Ahmedabad</em></h1>
+      <p class="hero-sub">Corporate Travel · Airport Transfer · Outstation Trips · Wedding Tours · Luxury Tempo Traveller</p>
+      <div class="tagline-rotator">
+        <ul id="taglineList">
+          <li>“Your Journey, Our Priority.”</li>
+        </ul>
+      </div>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-gold">Book Now</a>
+        <a href="tel:+919998677923" class="btn btn-outline">Call Now — 99986 77923</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-panel-title">From Ahmedabad to Anywhere</div>
+      <div class="hero-panel-sub">A route built around your schedule, not ours.</div>
+      <ul class="route-mini">
+        <li><span class="route-dot"></span> Pickup — Home / Office / Event</li>
+        <li><span class="route-dot"></span> Airport Transfer — On-time, every time</li>
+        <li><span class="route-dot"></span> Outstation — Comfort across the highway</li>
+        <li><span class="route-dot"></span> Destination — Arrive in style</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- Marquee of taglines -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ================= TRUST STRIP ================= -->
+<div class="trust-strip">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><strong>GST</strong>Registered Business</div>
+    <div class="trust-item"><strong>24×7</strong>Customer Support</div>
+    <div class="trust-item"><strong>8+</strong>Fleet Categories</div>
+    <div class="trust-item"><strong>100%</strong>Corporate &amp; Leisure Ready</div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="pad" id="about">
+  <div class="route-divider"><span class="tag">Start · Maninagar</span><span class="dash"></span><span class="pin"></span></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">About Varun Travels</div>
+      <h2>Your Trusted Corporate Travel Partner</h2>
+      <p>Varun Travels provides reliable corporate cab services, airport transfers, outstation trips, and luxury Tempo Traveller rentals. We are committed to delivering safe, comfortable, and punctual travel with experienced drivers and well-maintained vehicles — your trusted partner for business and leisure travel.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>Corporate Travel Management</h3>
+        <p>End-to-end employee transportation, route planning and trip coordination built around your company's schedule.</p>
+      </div>
+      <div class="why-card">
+        <h3>Professional Chauffeurs</h3>
+        <p>Experienced, courteous drivers focused on safety, punctuality and a premium experience on every ride.</p>
+      </div>
+      <div class="why-card">
+        <h3>Well-Maintained Fleet</h3>
+        <p>From sedans to luxury Tempo Travellers, every vehicle is serviced, sanitized and ready for the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLEET ================= -->
+<section class="pad" id="fleet" style="background:var(--white);">
+  <div class="wrap">
+    <div class="route-divider" style="padding-left:0;padding-right:0;"><span class="tag">Route · The Fleet</span><span class="dash"></span><span class="pin"></span></div>
+    <div class="sec-head">
+      <div class="eyebrow">Our Fleet</div>
+      <h2>A Vehicle for Every Journey</h2>
+      <p>Choose from our range of premium sedans, SUVs, Tempo Travellers and luxury buses — each maintained to the same standard of comfort and reliability.</p>
+    </div>
+    <div class="fleet-grid" id="fleetGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="pad services-band" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What We Do</div>
+      <h2>Services Built Around You</h2>
+      <p>Whether it's a boardroom meeting, a wedding convoy or a family trip out of town, Varun Travels handles the road so you don't have to.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section class="pad booking" id="booking">
+  <div class="wrap">
+    <div class="route-divider" style="padding-left:0;padding-right:0;"><span class="tag">Route · Reserve</span><span class="dash"></span><span class="pin"></span></div>
+    <div class="booking-inner">
+      <div class="booking-side">
+        <div>
+          <h2>Reserve Your Ride</h2>
+          <p>Share your pickup and drop details and our team will confirm your booking within minutes — every trip backed by 24×7 support.</p>
+        </div>
+        <div class="booking-contact">
+          <span>Call us directly</span>
+          <a href="tel:+919998677923">+91 99986 77923</a>
+          <a href="tel:+918000123400">+91 80001 23400</a>
+          <a href="mailto:Varuntravelsagancy@gmail.com">Varuntravelsagancy@gmail.com</a>
+        </div>
+      </div>
+      <div class="booking-form">
+        <form onsubmit="handleBooking(event)">
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input type="text" required placeholder="Your name"></div>
+            <div class="field"><label>Mobile Number</label><input type="tel" required placeholder="+91"></div>
+            <div class="field"><label>Pickup Location</label><input type="text" required placeholder="Pickup address"></div>
+            <div class="field"><label>Drop Location</label><input type="text" required placeholder="Drop address"></div>
+            <div class="field"><label>Date</label><input type="date" required></div>
+            <div class="field"><label>Time</label><input type="time" required></div>
+            <div class="field full">
+              <label>Vehicle Type</label>
+              <select required>
+                <option value="">Select a vehicle</option>
+                <option>Maharaja Urbania 12+1</option>
+                <option>Tempo Traveller 12 Seater</option>
+                <option>Tempo Traveller 17 Seater</option>
+                <option>Toyota Hycross</option>
+                <option>Toyota Innova Crysta</option>
+                <option>Ertiga</option>
+                <option>Tata Winger</option>
+                <option>Luxury Bus</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-navy">Submit Booking Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="pad" id="gallery" style="background:var(--white);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>On the Road With Varun Travels</h2>
+      <p>A look at our fleet and the journeys we're proud to be part of.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1"><span>Luxury Tempo Traveller</span></div>
+      <div class="gallery-item g2"><span>Urbania Maharaja</span></div>
+      <div class="gallery-item g3"><span>Toyota Hycross</span></div>
+      <div class="gallery-item g4"><span>Innova Crysta</span></div>
+      <div class="gallery-item g5"><span>Luxury Bus</span></div>
+      <div class="gallery-item g6"><span>Happy Customers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="pad testi-band" id="testimonials">
+  <div class="wrap">
+    <div class="route-divider" style="padding-left:0;padding-right:0;"><span class="tag">Route · Reviews</span><span class="dash"></span><span class="pin"></span></div>
+    <div class="sec-head">
+      <div class="eyebrow">Testimonials</div>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Our company relies on Varun Travels for all employee pickups. Always punctual and the drivers are extremely professional."</p>
+        <div class="testi-name">Rakesh Shah</div>
+        <div class="testi-role">Corporate Client, Ahmedabad</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Booked the Tempo Traveller for a family wedding trip — spacious, clean and the chauffeur was fantastic throughout."</p>
+        <div class="testi-name">Priya Mehta</div>
+        <div class="testi-role">Wedding Group Booking</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Reliable airport transfers every single time. Their 24/7 support genuinely means someone always picks up."</p>
+        <div class="testi-name">Amit Patel</div>
+        <div class="testi-role">Frequent Flyer, Ahmedabad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="pad" style="background:var(--white);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="pad contact-band" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Get In Touch</div>
+        <h2>Varun Travels</h2>
+        <p>Reach out for bookings, corporate contracts or general enquiries — our team responds around the clock.</p>
+        <div class="contact-rows">
+          <div class="contact-row">
+            <div class="ic">📍</div>
+            <span>Maninagar, Ahmedabad, Gujarat</span>
+          </div>
+          <div class="contact-row">
+            <div class="ic">📞</div>
+            <div><a href="tel:+919998677923">+91 99986 77923</a><br><a href="tel:+918000123400">+91 80001 23400</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">✉️</div>
+            <a href="mailto:Varuntravelsagancy@gmail.com">Varuntravelsagancy@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=Maninagar%2C%20Ahmedabad%2C%20Gujarat&t=&z=13&ie=UTF8&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="logo">VARUN <span>TRAVELS</span></div>
+      <p>Corporate cabs, airport transfers, local and outstation taxi services, and luxury Tempo Travellers — safety, comfort, reliability and punctuality on every trip.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Corporate Travel</a></li>
+        <li><a href="#services">Airport Transfers</a></li>
+        <li><a href="#services">Wedding Tours</a></li>
+        <li><a href="#services">Outstation Trips</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>Maninagar, Ahmedabad</li>
+        <li><a href="tel:+919998677923">+91 99986 77923</a></li>
+        <li><a href="mailto:Varuntravelsagancy@gmail.com">Varuntravelsagancy@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year"></span> Varun Travels. All rights reserved.</span>
+    <span>Ahmedabad, Gujarat, India</span>
+  </div>
+</footer>
+
+<!-- ================= FLOATING BUTTONS ================= -->
+<div class="float-btns">
+  <a class="fab fab-whatsapp" href="https://wa.me/919998677923" target="_blank" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.02.28-3.42-.71-2.9-1.2-4.76-4.16-4.9-4.35-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .9 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.63-.14.26.1 1.63.77 1.91.91.29.14.48.21.55.33.07.12.07.68-.17 1.35z"/></svg>
+  </a>
+  <a class="fab fab-call" href="tel:+919998677923" aria-label="Call">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Fleet vehicle icon (line-art) + data
+  const carIcon = `<svg viewBox="0 0 64 64" fill="none" stroke="#E8C766" stroke-width="2"><path d="M8 38 L12 26 Q14 22 20 22 L44 22 Q50 22 52 26 L56 38" stroke-linecap="round"/><rect x="6" y="38" width="52" height="12" rx="4"/><circle cx="18" cy="52" r="5" fill="#0B1F3A" stroke="#E8C766"/><circle cx="46" cy="52" r="5" fill="#0B1F3A" stroke="#E8C766"/><path d="M18 30 L20 24 L44 24 L46 30 Z" stroke-linejoin="round"/></svg>`;
+  const vanIcon = `<svg viewBox="0 0 64 64" fill="none" stroke="#E8C766" stroke-width="2"><rect x="6" y="20" width="46" height="24" rx="3"/><path d="M52 26 L58 30 L58 40 L52 40 Z"/><circle cx="18" cy="46" r="5" fill="#0B1F3A" stroke="#E8C766"/><circle cx="46" cy="46" r="5" fill="#0B1F3A" stroke="#E8C766"/><path d="M6 30 H52" stroke-dasharray="3 3"/></svg>`;
+  const busIcon = `<svg viewBox="0 0 64 64" fill="none" stroke="#E8C766" stroke-width="2"><rect x="4" y="16" width="56" height="28" rx="3"/><path d="M4 28 H60 M18 16 V44 M34 16 V44 M50 16 V44" stroke-dasharray="2 4"/><circle cx="16" cy="48" r="5" fill="#0B1F3A" stroke="#E8C766"/><circle cx="48" cy="48" r="5" fill="#0B1F3A" stroke="#E8C766"/></svg>`;
+
+  const fleet = [
+    {name:"Maharaja Urbania 12+1", icon:vanIcon, seats:"12+1 Seater", ac:"AC · Pushback Seats", luggage:"Large Boot Space"},
+    {name:"Tempo Traveller 12 Seater", icon:vanIcon, seats:"12 Seater", ac:"AC · Pushback Seats", luggage:"Ample Luggage Space"},
+    {name:"Tempo Traveller 17 Seater", icon:vanIcon, seats:"17 Seater", ac:"AC · Pushback Seats", luggage:"Extra Luggage Rack"},
+    {name:"Toyota Hycross", icon:carIcon, seats:"6-7 Seater", ac:"AC · Premium Interior", luggage:"Spacious Boot"},
+    {name:"Toyota Innova Crysta", icon:carIcon, seats:"6-7 Seater", ac:"AC · Captain Seats", luggage:"Generous Boot Space"},
+    {name:"Ertiga", icon:carIcon, seats:"6 Seater", ac:"AC · Comfort Seats", luggage:"Compact Luggage Space"},
+    {name:"Tata Winger", icon:vanIcon, seats:"13 Seater", ac:"AC · Pushback Seats", luggage:"Rear Luggage Space"},
+    {name:"Luxury Bus", icon:busIcon, seats:"35-45 Seater", ac:"AC · Recliner Seats", luggage:"Under-Bus Cargo Hold"},
+  ];
+  document.getElementById('fleetGrid').innerHTML = fleet.map(v => `
+    <div class="fleet-card">
+      <div class="fleet-img">${v.icon}</div>
+      <div class="fleet-body">
+        <h3>${v.name}</h3>
+        <div class="fleet-specs">
+          <span>${v.seats}</span><span>${v.ac}</span><span>${v.luggage}</span>
+        </div>
+        <a href="#booking" class="btn btn-navy">Book Now</a>
+      </div>
+    </div>
+  `).join('');
+
+  const services = [
+    {t:"Corporate Travel", d:"Scheduled and on-demand cabs for business meetings, offsites and daily commutes."},
+    {t:"Airport Pickup & Drop", d:"Punctual, flight-tracked transfers to and from Ahmedabad airport."},
+    {t:"Wedding Transportation", d:"Coordinated convoys and premium vehicles for wedding parties and guests."},
+    {t:"Outstation Tours", d:"Comfortable long-distance travel with experienced highway drivers."},
+    {t:"Local Ahmedabad Sightseeing", d:"Curated city tours in comfortable, air-conditioned vehicles."},
+    {t:"Group Tours", d:"Tempo Travellers and buses for large groups travelling together."},
+    {t:"School & College Trips", d:"Safe, supervised transportation for educational trips and excursions."},
+    {t:"Employee Transportation", d:"Reliable daily transport solutions for corporate teams."},
+  ];
+  document.getElementById('servicesGrid').innerHTML = services.map((s,i) => `
+    <div class="service-item">
+      <span class="num">${String(i+1).padStart(2,'0')}</span>
+      <h3>${s.t}</h3>
+      <p>${s.d}</p>
+    </div>
+  `).join('');
+
+  const faqs = [
+    {q:"How do I book a cab with Varun Travels?", a:"Fill out the booking form on this page or call/WhatsApp us directly at +91 99986 77923. Our team confirms your ride within minutes."},
+    {q:"Do you provide vehicles for outstation trips?", a:"Yes — we offer outstation taxi and Tempo Traveller services across Gujarat and beyond, with experienced highway drivers."},
+    {q:"Are your drivers verified and professional?", a:"All our chauffeurs are experienced, background-verified and trained in customer service and safe driving practices."},
+    {q:"Do you offer corporate contracts for employee transportation?", a:"Yes, we work with businesses on recurring employee transportation and corporate travel management contracts."},
+    {q:"What vehicles are available for large groups?", a:"Our Tempo Travellers (12 & 17 seater), Tata Winger and Luxury Bus are ideal for group tours, weddings and school trips."},
+  ];
+  document.getElementById('faqList').innerHTML = faqs.map((f,i) => `
+    <div class="faq-item" data-i="${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span><span class="plus">+</span></div>
+      <div class="faq-a" id="faqA${i}"><p>${f.a}</p></div>
+    </div>
+  `).join('');
+  function toggleFaq(i){
+    const item = document.querySelector(`.faq-item[data-i="${i}"]`);
+    const a = document.getElementById('faqA'+i);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(el=>{el.classList.remove('open');});
+    document.querySelectorAll('.faq-a').forEach(el=>{el.style.maxHeight=null;});
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight+'px'; }
+  }
+
+  // Tagline rotator
+  const taglines = [
+    "Your Journey, Our Priority.",
+    "Travel in Comfort, Arrive in Style.",
+    "Luxury on Every Mile.",
+    "Driven by Trust, Powered by Comfort.",
+    "Where Every Journey Feels Premium.",
+    "Ride Smart. Travel Better.",
+    "Safe • Comfortable • Reliable.",
+    "From Ahmedabad to Anywhere.",
+    "Premium Rides. Professional Service.",
+  ];
+  let tIdx = 0;
+  const tEl = document.getElementById('taglineList');
+  setInterval(() => {
+    tIdx = (tIdx + 1) % taglines.length;
+    tEl.innerHTML = `<li>"${taglines[tIdx]}"</li>`;
+  }, 2800);
+
+  // Marquee
+  const allTaglines = taglines.concat([
+    "Your Trusted Travel Partner.",
+    "Making Every Trip Memorable.",
+    "Luxury Travel, Trusted Service.",
+    "Comfort Beyond Expectations.",
+    "Travel with Confidence.",
+    "Every Mile with a Smile.",
+  ]);
+  const marqueeHtml = allTaglines.map(t => `<span>${t}</span>`).join('');
+  document.getElementById('marqueeTrack').innerHTML = marqueeHtml + marqueeHtml;
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.style.display = mobileMenu.style.display === 'none' ? 'block' : 'none';
+  });
+  document.querySelectorAll('.mm').forEach(a => a.addEventListener('click', () => mobileMenu.style.display='none'));
+
+  // Booking form
+  function handleBooking(e){
+    e.preventDefault();
+    alert('Thank you! Your booking request has been noted. Our team will call you shortly to confirm.\n\nFor immediate assistance, call +91 99986 77923.');
+    e.target.reset();
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
